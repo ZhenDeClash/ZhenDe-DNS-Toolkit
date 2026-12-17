@@ -7,6 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <EnablePreviewFeatures>true</EnablePreviewFeatures>
+    <NoWarn>$(NoWarn);CA2252</NoWarn>
     <AssemblyName>ZhenDeDnsBench</AssemblyName>
     <RootNamespace>ZhenDeDnsBench</RootNamespace>
     <Product>贞德DNS测速工具</Product>

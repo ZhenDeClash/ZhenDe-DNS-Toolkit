@@ -1,3 +1,4 @@
+#pragma warning disable CA2252
 using System.Diagnostics;
 using System.IO;
 using System.Net;

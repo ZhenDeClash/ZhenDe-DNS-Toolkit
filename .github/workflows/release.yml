@@ -25,13 +25,13 @@ jobs:
       - name: Build & Publish Lite Single-File (Requires .NET 8 Desktop Runtime)
         shell: pwsh
         run: |
-          dotnet publish ZhenDeDnsBench/ZhenDeDnsBench.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -p:DebugSymbols=false -p:DebugType=None -o dist/lite
+          dotnet publish ZhenDeDnsBench/ZhenDeDnsBench.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -p:EnablePreviewFeatures=true -p:DebugSymbols=false -p:DebugType=None -o dist/lite
           Copy-Item dist/lite/ZhenDeDnsBench.exe "dist/贞德DNS测速工具-轻量版.exe"
 
       - name: Build & Publish Standalone Single-File (Self-Contained)
         shell: pwsh
         run: |
-          dotnet publish ZhenDeDnsBench/ZhenDeDnsBench.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:DebugSymbols=false -p:DebugType=None -o dist/standalone
+          dotnet publish ZhenDeDnsBench/ZhenDeDnsBench.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:EnablePreviewFeatures=true -p:DebugSymbols=false -p:DebugType=None -o dist/standalone
           Copy-Item dist/standalone/ZhenDeDnsBench.exe "dist/贞德DNS测速工具-独立免依赖版.exe"
 
       - name: Generate SHA256 Checksums
