@@ -1,86 +1,211 @@
 <div align="center">
 
-<img src="ZhenDeDnsBench/Assets/app_logo.png" width="88" height="88" alt="贞德DNS测速工具 Logo" />
+<img src="ZhenDeDnsBench/Assets/app_logo.png" width="96" height="96" alt="贞德DNS测速工具" />
 
-# 贞德DNS测速工具 (ZhenDe DNS Bench)
+<h1>贞德DNS测速工具</h1>
 
-**Windows 10 / 11 原生本机网卡绑定 DNS 全协议测速、污染诊断与断网修复工具**
+<p><strong>Windows 10 / 11 原生本机网卡绑定 DNS 全协议测速 · 污染诊断 · 断网一键修复</strong></p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-0078D4.svg)](https://github.com)
-[![.NET 8](https://img.shields.io/badge/.NET-8.0%20WPF-512BD4.svg)](https://dotnet.microsoft.com/zh-cn/download/dotnet/8.0)
+<p>
+  <a href="https://github.com/ZhenDeClash/ZhenDe-DNS-Toolkit/releases/latest">
+    <img src="https://img.shields.io/github/v/release/ZhenDeClash/ZhenDe-DNS-Toolkit?style=flat-square&color=0067C0&label=Release" alt="Latest Release" />
+  </a>
+  <a href="https://github.com/ZhenDeClash/ZhenDe-DNS-Toolkit/releases">
+    <img src="https://img.shields.io/github/downloads/ZhenDeClash/ZhenDe-DNS-Toolkit/total?style=flat-square&color=15803D&label=Downloads" alt="Downloads" />
+  </a>
+  <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-0078D4?style=flat-square" alt="Windows 10/11 x64" />
+  <img src="https://img.shields.io/badge/.NET-8.0%20WPF-512BD4?style=flat-square" alt=".NET 8.0 WPF" />
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square" alt="MIT License" />
+  </a>
+</p>
+
+<p>
+  <a href="#-快速下载">快速下载</a> ·
+  <a href="#-核心功能亮点">核心功能</a> ·
+  <a href="#-全协议测速支持">协议支持</a> ·
+  <a href="#-断网检查与一键修复">断网修复</a> ·
+  <a href="#-从源码构建">源码构建</a> ·
+  <a href="#-常见问题">常见问题</a>
+</p>
 
 </div>
 
 ---
 
-## 核心特性
+## ✨ 简介
 
-### 1. 本机网络设备智能识别与详情面板
-- **自动锁定当前主用网卡**：结合 Windows 原生路由表（`GetBestInterface`）、默认网关与流量活跃度综合评分，自动置顶并标注「推荐 · 当前主用」。
-- **干净设备筛选**：默认隐藏已断开网卡与纯虚拟机网卡（VMware / VirtualBox / Hyper-V / WSL 等），保留物理网卡与活跃 VPN，并提供「显示全部设备」开关。
-- **本机网络基础信息**：实时显示网卡型号、连接状态/速率、Wi-Fi SSID（原生 `wlanapi.dll`）、IPv4/掩码、默认网关、MAC 地址、公网 IPv6 就绪状态及当前生效的 IPv4/IPv6 DNS（准确区分「自动获取 DHCP」与「手动指定」）。
+**贞德DNS测速工具（ZhenDe DNS Bench）** 是一款专为 Windows 10 / 11 打造的轻量原生桌面工具。  
+它不依赖第三方网络测速库，直接通过底层原生 Socket 绑定到你指定的本机网卡，完成 **UDP / TCP / DoH / DoT / DoQ** 全协议真实域名解析测速、**DNS 污染与抢答抓包诊断**、**16 项断网检查与一键修复**，以及**主/备 DNS 一键写入与快照回滚**。
 
-### 2. 全协议真机绑卡测速（UDP / TCP / DoH / DoT / DoQ）
-- **严格出口绑定**：所有测速 Socket 均绑定所选网卡本地 IP 与 `IP_UNICAST_IF` / `IPV6_UNICAST_IF`，准确测量指定网络设备的真实 DNS 响应延迟。
-- **五大协议原生支持**（零第三方网络依赖，基于 `.NET 8` 原生协议栈）：
-  - **UDP/53 & TCP/53**：355 个离线内置国内外公共及全国各省电信/联通/移动 IPv4 & IPv6 节点，支持工具栏一键切换 UDP/TCP 测速。
-  - **DoH（RFC 8484）**：二进制 `application/dns-message` 直连测速（自动绕过系统 HTTP 代理避免干扰）。
-  - **DoT（RFC 7858）**：基于 `SslStream` 的 TLS 1.3 / 853 端口测速。
-  - **DoQ（RFC 9250）**：基于 `.NET 8` 原生 `System.Net.Quic`（`msquic`）的 QUIC / ALPN `doq` 测速。
-- **内置 385 个离线节点**：355 个传统 IPv4/IPv6 节点 + 30 个国内外主流加密 DNS（阿里云、腾讯云 DNSPod、360、Cloudflare、Google、Quad9、AdGuard、NextDNS、ControlD、Mullvad 等），支持全协议自定义节点增删改及 JSON 导入/导出。
-- **Bootstrap DNS 设置**：在「设置」中可自由配置 Bootstrap IPv4 DNS 列表，为 DoH / DoT / DoQ 域名地址提供纯净绑卡前置解析。
-
-### 3. 主 / 备 DNS 一键配置与安全回滚
-- 支持按延迟由低到高 / 由高到低排序、「仅看有效」一键过滤、行内快捷点选 **主 DNS / 备 DNS** 或点击 **「选最快 Top 2」** 自动填入。
-- **普通权限启动，按需 UAC 提权**：日常查看与测速不弹 UAC；仅在点击「应用到当前网卡」「恢复自动获取」「回滚快照」时按需提权通过 Windows 原生 `netsh` 与 `ipconfig /flushdns` 生效，且修改前自动备份原配置快照。
-
-### 4. DNS 污染 / 劫持检测与单域名深度诊断
-- **测速内嵌检测**：可选开启「污染检测」，对有效节点自动运行 NXDOMAIN 随机域名广告劫持探测与 UDP/53 多包抢答监听。
-- **单域名污染诊断弹窗**：输入任意域名即可并发比对当前网卡 DNS、阿里云/腾讯云加密 DoH 基准、国内与海外 UDP/53（内置 380ms 多包抢答双包捕获）。
-
-### 5. 16 项全面断网检查、一键修复与 QUIC/DoQ 自检
-- **8 项断网检查**：网络硬件配置、网络连接配置（IP/网关/APIPA）、DHCP 服务、DNS 服务与实测解析、HOSTS 文件劫持检测、Winsock/LSP 协议栈检查、IE/系统代理存活探测、系统与代理环境变量检查。
-- **8 项链路与 QUIC/DoQ 专项自检**：默认网关延迟、IPv4 TCP/443 出口、IPv6 真实路由、Bootstrap 健康度、`msquic` 系统支持、TLS 1.3 (TCP 853) 基线、国内与海外 DoQ 握手实测。
-- **安全一键修复**：支持免提权关闭失效系统代理 / 清理失效用户代理环境变量 / 刷新 DNS 缓存；支持按需单次 UAC 启动停止的系统服务、DHCP 续约、备份并还原默认 HOSTS、重置异常 DNS，以及独立的 **深度重置网络栈（Winsock / TCP-IP）**。
-
-### 6. Windows 11 / 10 原生毛玻璃与零卡顿渐变主题
-- Windows 11 22H2+ 原生 Acrylic 毛玻璃，Windows 10 自动适配流畅无拖拽卡顿的 BlurBehind，关闭系统透明效果或远程桌面时自动回退纯净实色背景。
-- 原位硬件加速颜色渐变主题引擎（浅色 / 深色 / 跟随系统），全矢量 `<Path>` 图标无字体缺失方框。
+> [!TIP]
+> **零广告 · 零埋点 · 零后台常驻 · 纯离线内置 385 个 DNS 节点**  
+> 日常打开和测速全程普通权限运行，仅在点击“应用 DNS”或“系统级网络修复”时按需触发 Windows 标准 UAC 授权。
 
 ---
 
-## 下载与使用
+## 📦 快速下载
 
-前往本仓库右侧 **[Releases](../../releases)** 页面下载最新版成品：
-- **轻量单文件版**（`贞德DNS测速工具.exe`，约 **1.5 MB**）：需系统已安装 [Microsoft .NET 8 Desktop Runtime (x64)](https://aka.ms/dotnet/8.0/windowsdesktop-runtime-win-x64.exe)。
-- **独立免安装单文件版**（`贞德DNS测速工具-独立免依赖版.exe`）：已内置运行库，Windows 10 / 11 x64 双击直接运行。
+前往 **[Releases 页面](https://github.com/ZhenDeClash/ZhenDe-DNS-Toolkit/releases/latest)** 获取最新版本（每次发版均附带 `SHA256SUMS.txt` 校验值）：
+
+| 版本 | 体积 | 运行环境要求 | 适用人群 |
+| :--- | :---: | :--- | :--- |
+| **`贞德DNS测速工具-轻量版.exe`** | ~1.5 MB | 需安装 [.NET 8 Desktop Runtime (x64)](https://aka.ms/dotnet/8.0/windowsdesktop-runtime-win-x64.exe) | 追求极致小体积、已有 .NET 8 环境的电脑 |
+| **`贞德DNS测速工具-独立免依赖版.exe`** | ~65 MB | **无任何依赖，双击即用** | 普通用户 / 新装系统 / 拷贝到 U 盘随身带 |
 
 ---
 
-## 从源码构建
+## 🚀 核心功能亮点
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🧭 智能网卡识别与本机详情</h3>
+      <ul>
+        <li>基于 Windows 原生路由表（<code>GetBestInterface</code>）、网关与活跃度综合评分，自动置顶标注 <strong>推荐 · 当前主用</strong> 设备。</li>
+        <li>默认隐藏已断开与纯虚拟机网卡，保留物理网卡与活跃 VPN，支持一键显示全部设备。</li>
+        <li>实时展示型号、速率、Wi-Fi SSID、IPv4/IPv6、掩码、网关、MAC 及当前 DNS（区分 DHCP 自动 / 手动指定）。</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>⚡ 严格绑卡 · 385 节点全协议测速</h3>
+      <ul>
+        <li>底层强制绑定本地 IP 与 <code>IP_UNICAST_IF</code>，确保测速报文从指定网卡真实发出。</li>
+        <li>离线内置 <strong>355 个</strong>全国各省电信/联通/移动与国内外公共节点 + <strong>30 个</strong>主流加密 DNS 节点。</li>
+        <li>支持多域名轮询、多轮统计（平均/最小/最大延迟、丢包率）、可选 Ping 参考、延迟升降序与「仅看有效」过滤。</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🎯 主备 DNS 一键生效与快照回滚</h3>
+      <ul>
+        <li>行内一键点选 <strong>主 DNS / 备 DNS</strong>，或点 <strong>选最快 Top 2</strong> 自动填入（IPv4/IPv6 独立配置）。</li>
+        <li>应用前自动保存修改前快照，支持随时 <strong>一键回滚</strong> 或 <strong>恢复 DHCP 自动获取</strong>。</li>
+        <li>修改后自动执行 <code>ipconfig /flushdns</code> 刷新系统缓存，加密 DNS 支持一键复制配置地址。</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🛡 污染诊断 · 断网修复 · 毛玻璃 UI</h3>
+      <ul>
+        <li>支持 <strong>NXDOMAIN 广告劫持探测</strong>、<strong>380ms UDP/53 抢答双包捕获</strong> 与 <strong>阿里/腾讯 DoH 加密基准比对</strong>。</li>
+        <li>内置 <strong>16 项全面断网检查 + QUIC/DoQ 自检</strong>，支持安全一键修复与深度网络栈重置。</li>
+        <li>Win11 原生 Acrylic / Win10 流畅 BlurBehind 毛玻璃，硬件加速平滑浅/深色切换，全矢量图标无方框。</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🌐 全协议测速支持
+
+| 协议 | 标准 | 端口 | 加密防污染 | Bootstrap DNS | 典型用途 |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| **UDP DNS** | RFC 1035 | `UDP 53` | ✗ | 不需要 | Windows 网卡默认 DNS、延迟基准对比 |
+| **TCP DNS** | RFC 1035 | `TCP 53` | ✗ | 不需要 | 排查 UDP 丢包/限速、自定义端口测速 |
+| **DoH** | RFC 8484 | `TCP 443` | ✓ (HTTPS) | ✓ 自动绑卡解析 | Win11 原生 DoH、浏览器、Clash / Mihomo |
+| **DoT** | RFC 7858 | `TCP 853` | ✓ (TLS 1.3) | ✓ 自动绑卡解析 | 路由器、AdGuard Home、SmartDNS、Android 私人 DNS |
+| **DoQ** | RFC 9250 | `UDP 853` | ✓ (QUIC) | ✓ 自动绑卡解析 | 新一代低延迟加密 DNS、现代代理内核与自建递归 |
+
+> [!NOTE]
+> 在顶部 **「设置」** 中可自由配置 **Bootstrap DNS**（默认 `223.5.5.5, 119.29.29.29`，可选优先使用当前网卡 DNS），用于纯净解析 DoH / DoT / DoQ 域名地址；自定义节点同时支持 `IPv4 / IPv6 / tcp:// / https:// / tls:// / quic://` 及 JSON 导入导出。
+
+---
+
+## 🩺 断网检查与一键修复
+
+点击顶部 **「断网/DoQ诊断」** 即可一键执行 **16 项只读排查**，并对检出的异常提供 **单项修复** 与 **一键修复**：
+
+| 检查模块 | 检查项目 | 支持自动修复 |
+| :--- | :--- | :--- |
+| **断网全面检查 (8项)** | 网络硬件配置、IP/掩码/网关/APIPA、DHCP 服务、DNS 服务与实测解析、HOSTS 劫持检测、Winsock/LSP 协议栈、IE 系统代理存活探测、系统与代理环境变量 | ✓ 关失效代理、清失效代理环境变量、启动停止服务、DHCP 续约、备份还原 HOSTS、重置异常 DNS、深度重置 Winsock/TCP-IP |
+| **链路与 Bootstrap (4项)** | 默认网关延迟、IPv4 TCP/443 外网出口、IPv6 真实路由、Bootstrap DNS 健康度 | ✓ 刷新系统 DNS 缓存 + 导出诊断报告 |
+| **QUIC / DoQ 自检 (4项)** | 系统 `msquic` 支持、TLS 1.3 / DoT (TCP 853)、国内 DoQ (阿里云)、海外 DoQ (AdGuard) | ✓ 自动判定系统支持度与跨境 UDP/853 通断 |
+
+---
+
+## 🛠 从源码构建
 
 ### 环境要求
 - Windows 10 (1809+) 或 Windows 11 (x64)
 - [.NET 8 SDK](https://dotnet.microsoft.com/zh-cn/download/dotnet/8.0)
 
-### 编译命令
 ```powershell
-# 1. 编译运行
+# 克隆仓库
+git clone https://github.com/ZhenDeClash/ZhenDe-DNS-Toolkit.git
+cd ZhenDe-DNS-Toolkit
+
+# 直接编译运行
 dotnet run --project ZhenDeDnsBench\ZhenDeDnsBench.csproj -c Release
 
-# 2. 发布轻量单文件版（依赖系统 .NET 8 Desktop Runtime，约 1.5 MB）
-dotnet publish ZhenDeDnsBench\ZhenDeDnsBench.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -p:DebugSymbols=false -p:DebugType=None -o publish\lite
+# 打包轻量单文件版（依赖 .NET 8 Desktop Runtime，约 1.5 MB）
+dotnet publish ZhenDeDnsBench\ZhenDeDnsBench.csproj -c Release -r win-x64 --self-contained false `
+  -p:PublishSingleFile=true -p:DebugSymbols=false -p:DebugType=None -o dist\lite
 
-# 3. 发布独立免依赖单文件版（内置运行库，开箱即用）
-dotnet publish ZhenDeDnsBench\ZhenDeDnsBench.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:DebugSymbols=false -p:DebugType=None -o publish\standalone
+# 打包独立免依赖单文件版（内置运行库，开箱即用）
+dotnet publish ZhenDeDnsBench\ZhenDeDnsBench.csproj -c Release -r win-x64 --self-contained true `
+  -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:DebugSymbols=false -p:DebugType=None -o dist\standalone
 ```
+
+<details>
+<summary>📂 <strong>点击展开查看项目目录结构</strong></summary>
+
+```text
+ZhenDe-DNS-Toolkit/
+├── .github/workflows/release.yml       # GitHub Actions 自动编译与 Release 发布
+├── ZhenDeDnsBench/
+│   ├── Assets/                         # 多尺寸应用图标与 Logo
+│   ├── Converters/                     # 延迟分级与污染状态转换器
+│   ├── Data/builtin_dns.json           # 离线内置 355 条国内/海外/省级运营商 DNS
+│   ├── Models/                         # 节点、网卡、快照与配置数据模型
+│   ├── Services/
+│   │   ├── NetworkAdapterService.cs    # 原生路由表/WLAN/注册表网卡识别
+│   │   ├── DnsPacketBuilder.cs         # RFC 1035 报文构造与解析（支持 IDN）
+│   │   ├── BootstrapDnsResolver.cs     # 绑卡 Bootstrap DNS 解析器
+│   │   ├── DnsBenchmarkService.cs      # UDP / TCP / DoH / DoT / DoQ 五协议引擎
+│   │   ├── DnsPollutionService.cs      # NXDOMAIN 劫持 / 抢答双包 / DoH 诊断
+│   │   ├── DnsApplyService.cs          # 按需 UAC 应用 DNS 与快照回滚
+│   │   ├── NetworkDiagnosticsService.cs# 16 项断网检查与 QUIC/DoQ 自检
+│   │   ├── NetworkRepairService.cs     # 安全一键修复与深度网络栈重置
+│   │   └── ThemeService.cs             # Win10/11 毛玻璃与 GPU 渐变主题引擎
+│   ├── Themes/FluentControls.xaml      # Fluent 控件样式库
+│   ├── Views/                          # 自定义节点 / 设置 / 污染诊断 / 断网诊断弹窗
+│   ├── MainWindow.xaml(.cs)            # 主界面
+│   └── app.manifest                    # Win10/11 兼容与 PerMonitorV2 DPI 清单
+├── LICENSE                             # MIT License
+└── README.md
+```
+
+</details>
 
 ---
 
-## 免责声明与安全说明
-- 本软件完全开源，无任何加壳混淆、数据上报或后台驻留服务；修改网卡 DNS 与执行系统级网络修复均通过 Windows 标准 UAC 授权并调用系统原生 `netsh` / `ipconfig` / `sc`。
-- 由于个人开源软件不含商业代码签名证书，部分电脑首次运行可能出现 Windows SmartScreen 提示或杀软修改网络行为确认框，均属正常安全机制。
+## ❓ 常见问题
 
-## 开源协议
-本项目基于 [MIT License](LICENSE) 开源。
+<details>
+<summary><strong>Q1：为什么全量测速时，全国很多外省运营商 DNS 显示“超时”？</strong></summary>
+
+国内各省电信/联通/移动的递归 DNS 通常开启了防 DNS 放大攻击的 ACL 策略，仅允许**本省本网**宽带访问 UDP/53，对跨省请求会直接丢弃（即使 ICMP Ping 能通也无法为你解析域名）。本软件采用与 DNS Jumper 相同的**真实 DNS 解析测速**，可勾选工具栏 **「仅看有效」** 直接筛选出当前网络真正可用且最快的 DNS。
+
+</details>
+
+<details>
+<summary><strong>Q2：网卡已经手动设置过 DNS，测速前需要恢复自动获取吗？</strong></summary>
+
+**不需要。** 软件底层直接构造标准 DNS 报文点对点发往每个目标服务器，完全绕过 Windows 系统当前 DNS 配置与本地缓存，测速结果不受已设 DNS 影响。
+
+</details>
+
+<details>
+<summary><strong>Q3：为什么首次运行可能弹出 Windows SmartScreen 或杀软提示？</strong></summary>
+
+本项目完全开源且无任何加壳混淆，但未购买商业代码签名证书，新版本 `.exe` 在陌生电脑首次运行时可能触发 SmartScreen（点「更多信息 → 仍要运行」即可）；点击「应用到当前网卡」或「网络修复」时，杀毒软件主动防御也可能提示确认修改网络配置，允许即可。
+
+</details>
+
+---
+
+## 📄 开源协议
+
+本项目基于 **[MIT License](LICENSE)** 开源，欢迎 Star、Issue 与 Pull Request！
