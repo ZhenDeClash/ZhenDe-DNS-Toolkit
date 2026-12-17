@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <EnablePreviewFeatures>true</EnablePreviewFeatures>
+    <AssemblyName>ZhenDeDnsBench</AssemblyName>
+    <RootNamespace>ZhenDeDnsBench</RootNamespace>
+    <Product>贞德DNS测速工具</Product>
+    <AssemblyTitle>贞德DNS测速工具</AssemblyTitle>
+    <Company>ZhenDe</Company>
+    <Authors>ZhenDe</Authors>
+    <Copyright>Copyright © 2026 ZhenDe</Copyright>
+    <Description>基于本机网络设备绑定的 DNS 延迟测速与一键配置工具</Description>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>2.1.2</Version>
+    <FileVersion>2.1.2.0</FileVersion>
+    <AssemblyVersion>2.1.2.0</AssemblyVersion>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Data\builtin_dns.json" />
+    <Resource Include="Assets\app.ico" />
+    <Resource Include="Assets\app_logo.png" />
+  </ItemGroup>
+
+</Project>

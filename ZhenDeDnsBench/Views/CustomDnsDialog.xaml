@@ -1,0 +1,47 @@
+<Window x:Class="ZhenDeDnsBench.Views.CustomDnsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="添加自定义 DNS 节点"
+        Icon="pack://application:,,,/ZhenDeDnsBench;component/Assets/app.ico"
+        Width="490"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="Transparent"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        FontFamily="Microsoft YaHei UI, Segoe UI">
+    <Border Background="{DynamicResource WindowBgBrush}">
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="自定义 DNS 节点（全协议支持）" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,14"/>
+
+            <Border Grid.Row="1" Style="{StaticResource FluentCardStyle}" Padding="16,14">
+                <StackPanel>
+                    <TextBlock Text="节点名称" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,5"/>
+                    <TextBox x:Name="NameBox" Style="{StaticResource FluentTextBoxStyle}" Height="34" Margin="0,0,0,12"/>
+
+                    <Grid Margin="0,0,0,5">
+                        <TextBlock Text="DNS 地址（支持 IPv4/IPv6、tcp://、https://、tls://、quic://）" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        <TextBlock x:Name="IpTypeHint" HorizontalAlignment="Right" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}"/>
+                    </Grid>
+                    <TextBox x:Name="IpBox" Style="{StaticResource FluentTextBoxStyle}" FontFamily="Consolas, Microsoft YaHei UI" Height="34" Margin="0,0,0,6" TextChanged="IpBox_TextChanged"/>
+                    <TextBlock Text="示例：223.5.5.5  |  https://dns.alidns.com/dns-query  |  tls://dot.pub:853  |  quic://dns.alidns.com:853"
+                               FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,12"/>
+
+                    <TextBlock Text="备注 / 地区（可选）" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,5"/>
+                    <TextBox x:Name="RemarkBox" Style="{StaticResource FluentTextBoxStyle}" Height="34"/>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+                <Button Content="取消" Style="{StaticResource FluentButtonStyle}" Width="86" Margin="0,0,8,0" Click="Cancel_Click"/>
+                <Button Content="保存节点" Style="{StaticResource AccentButtonStyle}" Width="98" Click="Save_Click"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

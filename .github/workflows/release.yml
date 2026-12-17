@@ -1,0 +1,61 @@
+name: Build and Release Windows Executables
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build & Publish Lite Single-File (Requires .NET 8 Desktop Runtime)
+        shell: pwsh
+        run: |
+          dotnet publish ZhenDeDnsBench/ZhenDeDnsBench.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -p:DebugSymbols=false -p:DebugType=None -o dist/lite
+          Copy-Item dist/lite/ZhenDeDnsBench.exe "dist/贞德DNS测速工具-轻量版.exe"
+
+      - name: Build & Publish Standalone Single-File (Self-Contained)
+        shell: pwsh
+        run: |
+          dotnet publish ZhenDeDnsBench/ZhenDeDnsBench.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:DebugSymbols=false -p:DebugType=None -o dist/standalone
+          Copy-Item dist/standalone/ZhenDeDnsBench.exe "dist/贞德DNS测速工具-独立免依赖版.exe"
+
+      - name: Generate SHA256 Checksums
+        shell: pwsh
+        run: |
+          Get-FileHash "dist/贞德DNS测速工具-轻量版.exe", "dist/贞德DNS测速工具-独立免依赖版.exe" -Algorithm SHA256 |
+            ForEach-Object { "$($_.Hash)  $([System.IO.Path]::GetFileName($_.Path))" } |
+            Out-File -Encoding utf8 "dist/SHA256SUMS.txt"
+
+      - name: Upload Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: zhende-dns-bench-win-x64
+          path: |
+            dist/贞德DNS测速工具-轻量版.exe
+            dist/贞德DNS测速工具-独立免依赖版.exe
+            dist/SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/贞德DNS测速工具-轻量版.exe
+            dist/贞德DNS测速工具-独立免依赖版.exe
+            dist/SHA256SUMS.txt

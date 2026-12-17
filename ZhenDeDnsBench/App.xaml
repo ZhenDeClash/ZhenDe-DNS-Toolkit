@@ -1,0 +1,17 @@
+<Application x:Class="ZhenDeDnsBench.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:ZhenDeDnsBench.Converters">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/FluentControls.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <conv:LatencyTierToBgConverter x:Key="LatencyTierToBg"/>
+            <conv:LatencyTierToFgConverter x:Key="LatencyTierToFg"/>
+            <conv:PollutionLevelToBgConverter x:Key="PollutionLevelToBg"/>
+            <conv:PollutionLevelToFgConverter x:Key="PollutionLevelToFg"/>
+            <conv:BoolToVisibilityConverter x:Key="BoolToVis"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

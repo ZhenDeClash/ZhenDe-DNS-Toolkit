@@ -1,0 +1,21 @@
+# .NET / Visual Studio build outputs
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.pdb
+*.log
+.vs/
+
+# Published executables (distributed via GitHub Releases instead of git history)
+发布版/
+publish/
+release/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
