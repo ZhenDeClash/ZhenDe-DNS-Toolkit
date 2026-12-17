@@ -50,8 +50,8 @@
 
 | 版本 | 体积 | 运行环境要求 | 适用人群 |
 | :--- | :---: | :--- | :--- |
-| **`贞德DNS测速工具-轻量版.exe`** | ~1.5 MB | 需安装 [.NET 8 Desktop Runtime (x64)](https://aka.ms/dotnet/8.0/windowsdesktop-runtime-win-x64.exe) | 追求极致小体积、已有 .NET 8 环境的电脑 |
-| **`贞德DNS测速工具-独立免依赖版.exe`** | ~65 MB | **无任何依赖，双击即用** | 普通用户 / 新装系统 / 拷贝到 U 盘随身带 |
+| **`ZhenDe-DNS-Bench-win-x64-lite.exe`**（轻量版） | ~1.5 MB | 需安装 [.NET 8 Desktop Runtime (x64)](https://aka.ms/dotnet/8.0/windowsdesktop-runtime-win-x64.exe) | 追求极致小体积、已有 .NET 8 环境的电脑 |
+| **`ZhenDe-DNS-Bench-win-x64-standalone.exe`**（独立免依赖版） | ~70 MB | **无任何依赖，双击即用** | 普通用户 / 新装系统 / 拷贝到 U 盘随身带 |
 
 ---
 

@@ -1,13 +1,14 @@
 name: Build and Release Windows Executables
 
 on:
-  push:
-    tags:
-      - 'v*'
-      - '[0-9]*'
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Optional existing Release tag to attach files to (e.g. v2.1.3)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -29,37 +30,36 @@ jobs:
         shell: pwsh
         run: |
           dotnet publish ZhenDeDnsBench/ZhenDeDnsBench.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -p:EnablePreviewFeatures=true -p:DebugSymbols=false -p:DebugType=None -o dist/lite
-          Copy-Item dist/lite/ZhenDeDnsBench.exe "dist/贞德DNS测速工具-轻量版.exe"
+          Copy-Item dist/lite/ZhenDeDnsBench.exe "dist/ZhenDe-DNS-Bench-win-x64-lite.exe"
 
       - name: Build & Publish Standalone Single-File (Self-Contained)
         shell: pwsh
         run: |
           dotnet publish ZhenDeDnsBench/ZhenDeDnsBench.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:EnablePreviewFeatures=true -p:DebugSymbols=false -p:DebugType=None -o dist/standalone
-          Copy-Item dist/standalone/ZhenDeDnsBench.exe "dist/贞德DNS测速工具-独立免依赖版.exe"
+          Copy-Item dist/standalone/ZhenDeDnsBench.exe "dist/ZhenDe-DNS-Bench-win-x64-standalone.exe"
 
       - name: Generate SHA256 Checksums
         shell: pwsh
         run: |
-          Get-FileHash "dist/贞德DNS测速工具-轻量版.exe", "dist/贞德DNS测速工具-独立免依赖版.exe" -Algorithm SHA256 |
+          Get-FileHash "dist/ZhenDe-DNS-Bench-win-x64-lite.exe", "dist/ZhenDe-DNS-Bench-win-x64-standalone.exe" -Algorithm SHA256 |
             ForEach-Object { "$($_.Hash)  $([System.IO.Path]::GetFileName($_.Path))" } |
             Out-File -Encoding utf8 "dist/SHA256SUMS.txt"
 
-      - name: Upload Artifacts
+      - name: Upload Build Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: zhende-dns-bench-win-x64
           path: |
-            dist/贞德DNS测速工具-轻量版.exe
-            dist/贞德DNS测速工具-独立免依赖版.exe
+            dist/ZhenDe-DNS-Bench-win-x64-lite.exe
+            dist/ZhenDe-DNS-Bench-win-x64-standalone.exe
             dist/SHA256SUMS.txt
 
-      - name: Create GitHub Release
-        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'release'
+      - name: Attach Executables to GitHub Release
+        if: github.event_name == 'release' || inputs.release_tag != ''
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.event.release.tag_name || github.ref_name }}
-          generate_release_notes: true
+          tag_name: ${{ github.event.release.tag_name || inputs.release_tag }}
           files: |
-            dist/贞德DNS测速工具-轻量版.exe
-            dist/贞德DNS测速工具-独立免依赖版.exe
+            dist/ZhenDe-DNS-Bench-win-x64-lite.exe
+            dist/ZhenDe-DNS-Bench-win-x64-standalone.exe
             dist/SHA256SUMS.txt
